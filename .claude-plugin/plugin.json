@@ -1,0 +1,9 @@
+{
+  "name": "frontend-2026",
+  "description": "A standing frontend standard: the technical floor (OKLCH theming, fluid type, Thai/Latin pairing, tabular numerals, container queries, View Transitions, live-region a11y) plus a named list of the patterns that make a page read as AI-generated. Composes with the impeccable skill.",
+  "version": "0.1.0",
+  "author": { "name": "Adul Sa-a", "email": "adul9907@gmail.com" },
+  "homepage": "https://github.com/adulsaa-q/frontend-2026",
+  "license": "MIT",
+  "keywords": ["design", "frontend", "css", "oklch", "accessibility", "design-system", "thai"]
+}

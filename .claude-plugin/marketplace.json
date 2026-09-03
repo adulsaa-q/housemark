@@ -1,0 +1,11 @@
+{
+  "name": "frontend-2026",
+  "owner": { "name": "Adul Sa-a", "url": "https://github.com/adulsaa-q" },
+  "plugins": [
+    {
+      "name": "frontend-2026",
+      "source": "./",
+      "description": "Frontend technical floor + anti-AI-slop rules. Pairs with impeccable."
+    }
+  ]
+}

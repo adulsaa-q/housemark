@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!--
+  frontend-2026 starter — single file, Tailwind CDN.
+
+  This is a floor, not a design. It has no visual personality on purpose:
+  tokens, theming, Thai/Latin type, focus and selection styling, reduced motion.
+  The personality is decided per project (SKILL.md § Before writing code).
+
+  Swap the palette for a preset (assets/presets/) or a project palette,
+  then delete this comment and build.
+-->
+<html lang="th" class="antialiased">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starter</title>
+
+<!-- Theme before first paint. Must be blocking, must be before the stylesheet. -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      var dark = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: { extend: {
+      colors: {
+        surface: { DEFAULT: 'var(--surface)', alt: 'var(--surface-alt)', raised: 'var(--surface-raised)' },
+        content: { DEFAULT: 'var(--content)', muted: 'var(--content-muted)', faint: 'var(--content-faint)' },
+        border:  { DEFAULT: 'var(--border)', strong: 'var(--border-strong)' },
+        accent:  { DEFAULT: 'var(--accent)', hover: 'var(--accent-hover)', contrast: 'var(--accent-contrast)' },
+        danger: 'var(--danger)', warning: 'var(--warning)', success: 'var(--success)',
+      },
+      fontFamily: {
+        sans: ['Inter', 'IBM Plex Sans Thai', 'system-ui', 'sans-serif'],
+        thai: ['IBM Plex Sans Thai', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
+    }},
+  };
+</script>
+
+<style>
+  /* ── Tokens ───────────────────────────────────────────────
+     Neutral placeholder palette. Replace the hues; keep the roles. */
+  :root {
+    color-scheme: light dark;
+
+    --surface:         oklch(0.99 0.004 250);
+    --surface-alt:     oklch(0.965 0.005 250);
+    --surface-raised:  oklch(1.00  0     0);
+
+    --content:         oklch(0.21 0.015 250);
+    --content-muted:   oklch(0.45 0.014 250);
+    --content-faint:   oklch(0.62 0.012 250);
+
+    --border:          oklch(0.90 0.008 250);
+    --border-strong:   oklch(0.78 0.010 250);
+
+    --accent:          oklch(0.52 0.140 250);
+    --accent-hover:    oklch(0.45 0.140 250);
+    --accent-contrast: oklch(0.99 0     0);
+    --accent-wash:     oklch(0.52 0.140 250 / 0.10);
+
+    --danger:  oklch(0.55 0.19 27);
+    --warning: oklch(0.70 0.15 75);
+    --success: oklch(0.58 0.13 150);
+
+    /* Fluid type. The rem term keeps user font-size settings meaningful. */
+    --text-display: clamp(2.75rem, 5vw + 1rem, 5.5rem);
+    --text-h1:      clamp(2rem, 3vw + 1rem, 3.25rem);
+    --text-h2:      clamp(1.5rem, 1.5vw + 1rem, 2.25rem);
+    --text-body:    clamp(1rem, 0.25vw + 0.95rem, 1.125rem);
+  }
+
+  .dark {
+    --surface:         oklch(0.14 0.012 250);
+    --surface-alt:     oklch(0.18 0.012 250);
+    --surface-raised:  oklch(0.21 0.012 250);
+
+    --content:         oklch(0.97 0.006 250);
+    --content-muted:   oklch(0.76 0.008 250);
+    --content-faint:   oklch(0.60 0.008 250);
+
+    --border:          oklch(0.26 0.010 250);
+    --border-strong:   oklch(0.40 0.012 250);
+
+    /* Accent inverts direction between themes — reusing one value fails contrast. */
+    --accent:          oklch(0.70 0.120 250);
+    --accent-hover:    oklch(0.77 0.120 250);
+    --accent-contrast: oklch(0.14 0.012 250);
+    --accent-wash:     oklch(0.70 0.120 250 / 0.14);
+
+    --danger:  oklch(0.68 0.16 27);
+    --warning: oklch(0.78 0.13 75);
+    --success: oklch(0.70 0.11 150);
+  }
+
+  /* ── Base ──────────────────────────────────────────────── */
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body {
+    background: var(--surface);
+    color: var(--content);
+    font-size: var(--text-body);
+    line-height: 1.6;
+  }
+  /* Thai needs more leading and must never be tracked out or uppercased. */
+  :lang(th), .th { font-family: 'IBM Plex Sans Thai', sans-serif; line-height: 1.75; letter-spacing: 0; }
+
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.025em; font-weight: 600; }
+  p { text-wrap: pretty; }
+  .tnum, table, [data-metric] { font-variant-numeric: tabular-nums; }
+  .measure { max-width: 68ch; }
+
+  /* ── Browser surfaces — cheap, and almost never done ────── */
+  ::selection { background: var(--accent-wash); color: var(--content); }
+  :root { caret-color: var(--accent); accent-color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  a { text-underline-offset: 0.18em; text-decoration-thickness: from-font; }
+  * { scrollbar-color: var(--border-strong) transparent; scrollbar-width: thin; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ── Motion ────────────────────────────────────────────────
+     Guarded so an unsupporting browser shows content rather than a blank page.
+     Use on ONE moment per surface, not on every section. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 15% cover 35%;
+      }
+      @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+
+<body>
+  <main class="mx-auto max-w-5xl px-6 py-16">
+    <h1 style="font-size: var(--text-h1)">Starter</h1>
+    <p class="measure mt-4 text-content-muted">
+      Tokens, theming, type, focus, and motion handling are in place. The design is not —
+      that is decided per project. เนื้อหาภาษาไทยใช้ leading ที่สูงกว่าและไม่ track ออก
+    </p>
+
+    <button type="button" onclick="toggleTheme()" aria-pressed="false" id="theme-toggle"
+            class="mt-8 inline-flex items-center gap-2 border border-border px-3 py-2 text-sm
+                   hover:border-border-strong transition-colors">
+      Toggle theme
+    </button>
+  </main>
+
+  <script>
+    function toggleTheme() {
+      var dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      document.getElementById('theme-toggle').setAttribute('aria-pressed', String(dark));
+    }
+    document.getElementById('theme-toggle')
+      .setAttribute('aria-pressed', String(document.documentElement.classList.contains('dark')));
+  </script>
+</body>
+</html>
