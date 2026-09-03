@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Link this skill into ~/.claude/skills so Claude Code picks it up.
-# Prefer `/plugin marketplace add adulsaa-q/frontend-2026` inside Claude Code;
+# Prefer `/plugin marketplace add adulsaa-q/housemark` inside Claude Code;
 # this script exists for machines where you'd rather track a git clone directly.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DEST="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}/frontend-2026"
+DEST="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}/housemark"
 
 mkdir -p "$(dirname "$DEST")"
 
@@ -17,6 +17,6 @@ elif [ -e "$DEST" ]; then
   mv "$DEST" "$BACKUP"
 fi
 
-ln -s "$REPO/skills/frontend-2026" "$DEST"
-echo "Linked $DEST -> $REPO/skills/frontend-2026"
+ln -s "$REPO/skills/housemark" "$DEST"
+echo "Linked $DEST -> $REPO/skills/housemark"
 echo "Restart Claude Code (or run /doctor) to pick it up."
