@@ -79,6 +79,6 @@ Read `references/targets.md` for the target in play. The floor above holds in al
 
 ## Presets
 
-`assets/presets/` holds brand presets. `innovex.md` is the Innovex palette and font pairing. A preset supplies palette, fonts, and any hard brand constraint; it never supplies layout. Load one only when the work is for that brand — the floor above is brand-neutral by design.
+`assets/presets/` holds brand presets. `acme.md` is a fictional example of a palette and font pairing. A preset supplies palette, fonts, and any hard brand constraint; it never supplies layout. Load one only when the work is for that brand — the floor above is brand-neutral by design. Copy `acme.md` and replace its values for a real brief.
 
 `assets/starter.html` is a deliberately plain single-file starting point: tokens, theme switching that survives reload without a flash, Thai/Latin pairing, focus and selection theming, reduced-motion handling. It has no visual personality on purpose. That part is yours to decide, not to inherit.

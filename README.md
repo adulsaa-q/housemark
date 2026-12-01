@@ -34,7 +34,7 @@ Either way, restart Claude Code (or run `/doctor`) afterward so it picks up the 
 | `references/operate.md` | Dashboards, queue displays, kiosks — viewing distance, `aria-live`, stale-data states, audio gating |
 | `references/targets.md` | Delivery-target specifics: single HTML, React/Next, Claude Artifact |
 | `assets/starter.html` | A deliberately plain single-file starting point — tokens and mechanics only, no visual personality |
-| `assets/presets/innovex.md` | Innovex Holdings brand preset (palette, type pairing) |
+| `assets/presets/acme.md` | Fictional example brand preset (palette, type pairing) |
 
 ## Why this exists
 
